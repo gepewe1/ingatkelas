@@ -1,0 +1,764 @@
+{
+  "label": "TOKEN HARNESS — mock mode, synthetic data; numbers are estimates unless method says provider-reported",
+  "mode": "mock",
+  "datapack_id": "ingatkelas-mock",
+  "students": [
+    "S-01",
+    "S-02",
+    "S-03",
+    "S-04",
+    "S-05",
+    "S-06",
+    "S-07",
+    "S-08",
+    "S-09",
+    "S-10",
+    "S-11",
+    "S-12"
+  ],
+  "repeats": 3,
+  "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+  "state": "datapack seeded + diagnosed, measured at tutor-session opening (before promote/questions) — the moment the baseline would have to stuff the whole class history",
+  "measurements": [
+    {
+      "student": "S-01",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-01",
+      "path": "meko_context_search",
+      "tokens": 186,
+      "chars": 744,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0005"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-02",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-02",
+      "path": "meko_context_search",
+      "tokens": 176,
+      "chars": 704,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0008"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-03",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-03",
+      "path": "meko_context_search",
+      "tokens": 178,
+      "chars": 710,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0011"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-04",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-04",
+      "path": "meko_context_search",
+      "tokens": 181,
+      "chars": 722,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0014"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-05",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-05",
+      "path": "meko_context_search",
+      "tokens": 185,
+      "chars": 738,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0017"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-06",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-06",
+      "path": "meko_context_search",
+      "tokens": 168,
+      "chars": 669,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0020"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-07",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-07",
+      "path": "meko_context_search",
+      "tokens": 242,
+      "chars": 968,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0023",
+        "mem-0025"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-08",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-08",
+      "path": "meko_context_search",
+      "tokens": 120,
+      "chars": 480,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-09",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-09",
+      "path": "meko_context_search",
+      "tokens": 185,
+      "chars": 738,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0029"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-10",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-10",
+      "path": "meko_context_search",
+      "tokens": 120,
+      "chars": 480,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-11",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-11",
+      "path": "meko_context_search",
+      "tokens": 181,
+      "chars": 722,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0033"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-12",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-12",
+      "path": "meko_context_search",
+      "tokens": 178,
+      "chars": 710,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0036"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-01",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-01",
+      "path": "meko_context_search",
+      "tokens": 186,
+      "chars": 744,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0005"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-02",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-02",
+      "path": "meko_context_search",
+      "tokens": 176,
+      "chars": 704,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0008"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-03",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-03",
+      "path": "meko_context_search",
+      "tokens": 178,
+      "chars": 710,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0011"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-04",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-04",
+      "path": "meko_context_search",
+      "tokens": 181,
+      "chars": 722,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0014"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-05",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-05",
+      "path": "meko_context_search",
+      "tokens": 185,
+      "chars": 738,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0017"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-06",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-06",
+      "path": "meko_context_search",
+      "tokens": 168,
+      "chars": 669,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0020"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-07",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-07",
+      "path": "meko_context_search",
+      "tokens": 242,
+      "chars": 968,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0023",
+        "mem-0025"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-08",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-08",
+      "path": "meko_context_search",
+      "tokens": 120,
+      "chars": 480,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-09",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-09",
+      "path": "meko_context_search",
+      "tokens": 185,
+      "chars": 738,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0029"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-10",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-10",
+      "path": "meko_context_search",
+      "tokens": 120,
+      "chars": 480,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-11",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-11",
+      "path": "meko_context_search",
+      "tokens": 181,
+      "chars": 722,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0033"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-12",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-12",
+      "path": "meko_context_search",
+      "tokens": 178,
+      "chars": 710,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0036"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-01",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-01",
+      "path": "meko_context_search",
+      "tokens": 186,
+      "chars": 744,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0005"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-02",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-02",
+      "path": "meko_context_search",
+      "tokens": 176,
+      "chars": 704,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0008"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-03",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-03",
+      "path": "meko_context_search",
+      "tokens": 178,
+      "chars": 710,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0011"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-04",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-04",
+      "path": "meko_context_search",
+      "tokens": 181,
+      "chars": 722,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0014"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-05",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-05",
+      "path": "meko_context_search",
+      "tokens": 185,
+      "chars": 738,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0017"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-06",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-06",
+      "path": "meko_context_search",
+      "tokens": 168,
+      "chars": 669,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0020"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-07",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-07",
+      "path": "meko_context_search",
+      "tokens": 242,
+      "chars": 968,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0023",
+        "mem-0025"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-08",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-08",
+      "path": "meko_context_search",
+      "tokens": 120,
+      "chars": 480,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-09",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-09",
+      "path": "meko_context_search",
+      "tokens": 185,
+      "chars": 738,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0029"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-10",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-10",
+      "path": "meko_context_search",
+      "tokens": 120,
+      "chars": 480,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-11",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-11",
+      "path": "meko_context_search",
+      "tokens": 181,
+      "chars": 722,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0033"
+      ],
+      "precision_at_k": 1.0
+    },
+    {
+      "student": "S-12",
+      "path": "baseline_prompt_stuffing",
+      "tokens": 1212,
+      "chars": 4848,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [],
+      "precision_at_k": null
+    },
+    {
+      "student": "S-12",
+      "path": "meko_context_search",
+      "tokens": 178,
+      "chars": 710,
+      "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+      "retrieved_ids": [
+        "mem-0036"
+      ],
+      "precision_at_k": 1.0
+    }
+  ],
+  "summary": {
+    "baseline_prompt_stuffing": {
+      "n": 36,
+      "mean_tokens": 1212.0,
+      "median_tokens": 1212.0,
+      "min_tokens": 1212,
+      "max_tokens": 1212
+    },
+    "meko_context_search": {
+      "n": 36,
+      "mean_tokens": 175.0,
+      "median_tokens": 179.5,
+      "min_tokens": 120,
+      "max_tokens": 242
+    },
+    "mean_saving_percent": 85.6,
+    "mean_precision_at_k": 1.0
+  },
+  "provider_usage_rows": [],
+  "mock_call_counts": {
+    "knowledgebase_add": 2,
+    "conversation_create": 1,
+    "conversation_add_message": 12,
+    "memory_add": 11,
+    "sql_upsert": 11,
+    "context_search": 36,
+    "memory_search": 36,
+    "knowledgebase_search": 36
+  }
+}

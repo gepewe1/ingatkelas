@@ -1,0 +1,667 @@
+{
+  "label": "MOCK MODE — synthetic data, local memory layer, no Meko account/API key/network used",
+  "mode": "mock",
+  "datapack_id": "ingatkelas-mock",
+  "agent_mapping": {
+    "datapack": "ingatkelas-mock",
+    "mode": "mock",
+    "agents": {
+      "diagnosis": {
+        "label": "Agen Diagnosa",
+        "datapack": "ingatkelas-mock",
+        "role": "Analisis jawaban kuis sintetis; simpan miskonsepsi sebagai memory privat per siswa (pseudonim).",
+        "writes": [
+          "conversation_create",
+          "conversation_add_message",
+          "memory_add (scope=private, owner=S-xx)",
+          "table:misconception_counts (upsert)"
+        ],
+        "reads": [],
+        "privacy": "Satu-satunya penulis memory privat per siswa; data sintetis/pseudonim, tanpa PII asli."
+      },
+      "tutor_socratic": {
+        "label": "Agen Tutor Socratic",
+        "datapack": "ingatkelas-mock",
+        "role": "Sesi baru; membuka dari miskonsepsi yang ditemukan context_search — tanpa diagnosis ulang.",
+        "writes": [
+          "conversation_create",
+          "conversation_add_message"
+        ],
+        "reads": [
+          "context_search (memory+knowledge+conversations, dibatasi owner=siswa hero)"
+        ],
+        "privacy": "Hanya membaca memory siswa yang sedang ditutor; tidak pernah menerima data siswa dari agen lain."
+      },
+      "question_maker": {
+        "label": "Agen Pembuat Soal Adaptif",
+        "datapack": "ingatkelas-mock",
+        "role": "Promote pola berulang (>=2 siswa) ke Collective Memory anonim; buat soal remedial dari pola kolektif + knowledge base; simpan artifact berversi.",
+        "writes": [
+          "memory_promote (private -> collective, anonim)",
+          "artifact_put remedial_set (v1 -> v2)"
+        ],
+        "reads": [
+          "list_memories (agregasi privat)",
+          "knowledgebase_search"
+        ],
+        "privacy": "Teks kolektif tanpa ID siswa; provenance hanya di promoted_from untuk auditor."
+      },
+      "auditor": {
+        "label": "Agen Auditor Guru",
+        "datapack": "ingatkelas-mock",
+        "role": "Jawab 'kenapa siswa X dapat remedial ini?' <2 menit dari decision trace: jawaban -> memory privat -> pola kolektif -> soal artifact.",
+        "writes": [
+          "trace (keputusan auditnya sendiri saja)"
+        ],
+        "reads": [
+          "list_memories (privat siswa + kolektif)",
+          "artifact_get remedial_set"
+        ],
+        "privacy": "Read-only atas bukti; audit tidak bisa mengubah memory/artifact yang diaudit."
+      }
+    },
+    "system": {
+      "seed": [
+        "knowledgebase upload: knowledge/heredity.md + evolusi.md (sekali, saat aktivasi live)"
+      ],
+      "dashboard": [
+        "table:misconception_counts (frekuensi per topik)"
+      ]
+    },
+    "invariant": "Empat agen berbagi satu datapack; tidak ada pertukaran data siswa antar-agen di luar datapack."
+  },
+  "knowledge_seed": [
+    {
+      "title": "Pewarisan sifat: dominansi dan persilangan monohibrid",
+      "status": "ok",
+      "id": "kb-0001"
+    },
+    {
+      "title": "Evolusi: variasi, mutasi, dan seleksi alam",
+      "status": "ok",
+      "id": "kb-0002"
+    }
+  ],
+  "hero_student": "S-07",
+  "diagnosis": {
+    "conversation_id": "conv-0004",
+    "diagnosed": [
+      {
+        "student": "S-01",
+        "misconception_id": "M01",
+        "memory_id": "mem-0006",
+        "message_id": "msg-0005"
+      },
+      {
+        "student": "S-02",
+        "misconception_id": "M02",
+        "memory_id": "mem-0009",
+        "message_id": "msg-0008"
+      },
+      {
+        "student": "S-03",
+        "misconception_id": "M03",
+        "memory_id": "mem-0012",
+        "message_id": "msg-0011"
+      },
+      {
+        "student": "S-04",
+        "misconception_id": "M04",
+        "memory_id": "mem-0015",
+        "message_id": "msg-0014"
+      },
+      {
+        "student": "S-05",
+        "misconception_id": "M05",
+        "memory_id": "mem-0018",
+        "message_id": "msg-0017"
+      },
+      {
+        "student": "S-06",
+        "misconception_id": "M06",
+        "memory_id": "mem-0021",
+        "message_id": "msg-0020"
+      },
+      {
+        "student": "S-07",
+        "misconception_id": "M01",
+        "memory_id": "mem-0024",
+        "message_id": "msg-0023"
+      },
+      {
+        "student": "S-07",
+        "misconception_id": "M02",
+        "memory_id": "mem-0026",
+        "message_id": "msg-0023"
+      },
+      {
+        "student": "S-09",
+        "misconception_id": "M05",
+        "memory_id": "mem-0030",
+        "message_id": "msg-0029"
+      },
+      {
+        "student": "S-11",
+        "misconception_id": "M04",
+        "memory_id": "mem-0034",
+        "message_id": "msg-0033"
+      },
+      {
+        "student": "S-12",
+        "misconception_id": "M03",
+        "memory_id": "mem-0037",
+        "message_id": "msg-0036"
+      }
+    ],
+    "clean": [
+      "S-08",
+      "S-10"
+    ]
+  },
+  "tutor_new_session": {
+    "student": "S-07",
+    "conversation_id": "conv-0039",
+    "opener": "Halo S-07, sesi lalu kamu sempat beranggapan: \"Alel dominan = alel yang lebih umum/banyak di populasi\" Kita bedah pelan-pelan ya. Kalau alel dominan selalu yang paling umum, kenapa golongan darah O — yang resesif — justru paling banyak di dunia?",
+    "retrieved": [
+      {
+        "memory_id": "mem-0024",
+        "score": 0.6667,
+        "misconception_id": "M01"
+      },
+      {
+        "memory_id": "mem-0026",
+        "score": 0.6667,
+        "misconception_id": "M02"
+      }
+    ],
+    "rediagnosed": false
+  },
+  "adaptive_questions": {
+    "promoted": [
+      {
+        "misconception_id": "M01",
+        "collective_memory_id": "mem-0042",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M02",
+        "collective_memory_id": "mem-0044",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M03",
+        "collective_memory_id": "mem-0046",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M04",
+        "collective_memory_id": "mem-0048",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M05",
+        "collective_memory_id": "mem-0050",
+        "student_count": 2
+      }
+    ],
+    "artifact_name": "remedial_set",
+    "artifact_versions": [
+      1,
+      2
+    ],
+    "questions": [
+      {
+        "stem": "Alel I^O bersifat resesif terhadap I^A, tetapi frekuensi golongan darah O adalah yang tertinggi di banyak populasi. Kesimpulan yang tepat adalah…",
+        "options": [
+          "A. Alel resesif selalu hilang dari populasi",
+          "B. Dominansi tidak menentukan frekuensi alel",
+          "C. I^O sebenarnya dominan",
+          "D. Frekuensi alel ditentukan fenotipe"
+        ],
+        "key": "B",
+        "rationale": "Menargetkan M01: memisahkan dominansi dari frekuensi.",
+        "misconception_id": "M01",
+        "collective_memory_id": "mem-0042",
+        "knowledge_ref": "kb-0001",
+        "knowledge_score": 0.7143,
+        "difficulty": "remedial-1",
+        "teacher_note": "Bahasa dulu di sesi tutor, baru dikerjakan mandiri."
+      },
+      {
+        "stem": "Persilangan Aa x Aa menghasilkan keturunan berfenotipe resesif dengan peluang…",
+        "options": [
+          "A. 0%",
+          "B. 25%",
+          "C. 50%",
+          "D. 75%"
+        ],
+        "key": "B",
+        "rationale": "Menargetkan M02: kotak Punnett Aa x Aa = 1/4 aa.",
+        "misconception_id": "M02",
+        "collective_memory_id": "mem-0044",
+        "knowledge_ref": "kb-0001",
+        "knowledge_score": 0.5,
+        "difficulty": "remedial-1",
+        "teacher_note": "Bahasa dulu di sesi tutor, baru dikerjakan mandiri."
+      },
+      {
+        "stem": "Resistensi antibiotik pada bakteri paling tepat dijelaskan karena…",
+        "options": [
+          "A. Bakteri bermutasi karena membutuhkan kekebalan",
+          "B. Variasi resisten yang sudah ada terseleksi antibiotik",
+          "C. Antibiotik menciptakan gen resisten",
+          "D. Semua bakteri berubah bersamaan"
+        ],
+        "key": "B",
+        "rationale": "Menargetkan M03: variasi dulu, seleksi kemudian.",
+        "misconception_id": "M03",
+        "collective_memory_id": "mem-0046",
+        "knowledge_ref": "kb-0002",
+        "knowledge_score": 0.2857,
+        "difficulty": "remedial-1",
+        "teacher_note": "Bahasa dulu di sesi tutor, baru dikerjakan mandiri."
+      },
+      {
+        "stem": "Jerapah berleher panjang hasil seleksi, bukan karena induknya meregangkan leher, sebab…",
+        "options": [
+          "A. Leher tidak bisa memanjang",
+          "B. Perubahan somatik tidak mengubah DNA gamet",
+          "C. Anak jerapah tidak mewarisi sifat induk",
+          "D. Seleksi alam tidak bekerja pada mamalia"
+        ],
+        "key": "B",
+        "rationale": "Menargetkan M04: somatik vs gamet.",
+        "misconception_id": "M04",
+        "collective_memory_id": "mem-0048",
+        "knowledge_ref": "kb-0002",
+        "knowledge_score": 0.4286,
+        "difficulty": "remedial-1",
+        "teacher_note": "Bahasa dulu di sesi tutor, baru dikerjakan mandiri."
+      },
+      {
+        "stem": "Pernyataan yang tepat tentang evolusi adalah…",
+        "options": [
+          "A. Individu berevolusi selama hidupnya",
+          "B. Frekuensi alel populasi berubah antar-generasi",
+          "C. Yang terkuat selalu yang selamat",
+          "D. Evolusi berhenti pada manusia"
+        ],
+        "key": "B",
+        "rationale": "Menargetkan M05: populasi, bukan individu.",
+        "misconception_id": "M05",
+        "collective_memory_id": "mem-0050",
+        "knowledge_ref": "kb-0002",
+        "knowledge_score": 0.1429,
+        "difficulty": "remedial-1",
+        "teacher_note": "Bahasa dulu di sesi tutor, baru dikerjakan mandiri."
+      }
+    ]
+  },
+  "auditor": {
+    "student": "S-07",
+    "chain": [
+      {
+        "student": "S-07",
+        "misconception_id": "M01",
+        "answer_message_refs": [
+          "msg-0023"
+        ],
+        "private_memory_id": "mem-0024",
+        "collective_memory_id": "mem-0042",
+        "remedial_question": "Alel I^O bersifat resesif terhadap I^A, tetapi frekuensi golongan darah O adalah yang tertinggi di banyak populasi. Kesimpulan yang tepat adalah…",
+        "artifact_version": 2,
+        "complete": true
+      },
+      {
+        "student": "S-07",
+        "misconception_id": "M02",
+        "answer_message_refs": [
+          "msg-0023"
+        ],
+        "private_memory_id": "mem-0026",
+        "collective_memory_id": "mem-0044",
+        "remedial_question": "Persilangan Aa x Aa menghasilkan keturunan berfenotipe resesif dengan peluang…",
+        "artifact_version": 2,
+        "complete": true
+      }
+    ],
+    "explanation": "S-07 -> jawaban kuis ['msg-0023'] -> memory privat mem-0024 (M01: Alel dominan = alel yang lebih umum/banyak di populasi) -> pola kolektif mem-0042 -> soal remedial artifact v2: \"Alel I^O bersifat resesif terhadap I^A, tetapi frekuensi golongan darah O adalah yang tertinggi di banyak populasi. Kesimpulan yang tepat adalah…\"\nS-07 -> jawaban kuis ['msg-0023'] -> memory privat mem-0026 (M02: Persilangan Aa x Aa menghasilkan semua keturunan dominan) -> pola kolektif mem-0044 -> soal remedial artifact v2: \"Persilangan Aa x Aa menghasilkan keturunan berfenotipe resesif dengan peluang…\"",
+    "all_complete": true
+  },
+  "dashboard": {
+    "misconception_frequency": [
+      {
+        "misconception_id": "M01",
+        "topic": "heredity",
+        "label": "Alel dominan = alel yang lebih umum/banyak di populasi",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M02",
+        "topic": "heredity",
+        "label": "Persilangan Aa x Aa menghasilkan semua keturunan dominan",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M03",
+        "topic": "evolution",
+        "label": "Evolusi bertujuan / mutasi muncul karena dibutuhkan",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M04",
+        "topic": "evolution",
+        "label": "Sifat yang diperoleh selama hidup diwariskan (Lamarckian)",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M05",
+        "topic": "evolution",
+        "label": "Individu berevolusi selama hidupnya / yang terkuat yang selamat",
+        "student_count": 2
+      },
+      {
+        "misconception_id": "M06",
+        "topic": "heredity",
+        "label": "Mutasi selalu merugikan",
+        "student_count": 1
+      }
+    ],
+    "students_total": 12,
+    "students_diagnosed": 10,
+    "students_clean": [
+      "S-08",
+      "S-10"
+    ],
+    "collective_patterns": [
+      {
+        "id": "mem-0042",
+        "text": "Pola kelas M01 (heredity): Alel dominan = alel yang lebih umum/banyak di populasi — muncul pada 2 siswa (agregat anonim). Konsep benar: Dominan/resesif soal ekspresi fenotipe pada heterozigot, bukan frekuensi alel di populasi; alel resesif bisa jauh lebih umum (mis. golongan darah O).",
+        "tags": [
+          "M01",
+          "heredity",
+          "collective"
+        ]
+      },
+      {
+        "id": "mem-0044",
+        "text": "Pola kelas M02 (heredity): Persilangan Aa x Aa menghasilkan semua keturunan dominan — muncul pada 2 siswa (agregat anonim). Konsep benar: Aa x Aa -> genotipe 1 AA : 2 Aa : 1 aa, fenotipe 3 dominan : 1 resesif; peluang resesif 25% tiap keturunan.",
+        "tags": [
+          "M02",
+          "heredity",
+          "collective"
+        ]
+      },
+      {
+        "id": "mem-0046",
+        "text": "Pola kelas M03 (evolution): Evolusi bertujuan / mutasi muncul karena dibutuhkan — muncul pada 2 siswa (agregat anonim). Konsep benar: Mutasi acak terhadap kebutuhan; seleksi alam menyaring variasi yang sudah ada, bukan menciptakan sifat sesuai tujuan.",
+        "tags": [
+          "M03",
+          "evolution",
+          "collective"
+        ]
+      },
+      {
+        "id": "mem-0048",
+        "text": "Pola kelas M04 (evolution): Sifat yang diperoleh selama hidup diwariskan (Lamarckian) — muncul pada 2 siswa (agregat anonim). Konsep benar: Perubahan somatik selama hidup tidak mengubah DNA sel gamet, jadi tidak diwariskan; yang diwariskan adalah variasi genetik.",
+        "tags": [
+          "M04",
+          "evolution",
+          "collective"
+        ]
+      },
+      {
+        "id": "mem-0050",
+        "text": "Pola kelas M05 (evolution): Individu berevolusi selama hidupnya / yang terkuat yang selamat — muncul pada 2 siswa (agregat anonim). Konsep benar: Yang berevolusi adalah populasi (frekuensi alel berubah antar-generasi); 'fit' berarti keberhasilan reproduksi, bukan kekuatan fisik.",
+        "tags": [
+          "M05",
+          "evolution",
+          "collective"
+        ]
+      }
+    ]
+  },
+  "token_metrics": {
+    "method": "estimate: ceil(chars/4), mock data, fixed 480-char instruction block on both paths",
+    "baseline_prompt_stuffing_tokens": 1612,
+    "meko_context_search_tokens": 242,
+    "estimated_saving_percent": 85.0,
+    "retrieved_memory_ids": [
+      "mem-0024",
+      "mem-0026"
+    ],
+    "datapack_sizes": {
+      "conversation_chars": 1440,
+      "memory_chars": 3948,
+      "knowledge_chars": 579,
+      "total_chars": 5967
+    },
+    "mock_call_counts": {
+      "knowledgebase_add": 2,
+      "conversation_create": 2,
+      "conversation_add_message": 13,
+      "memory_add": 16,
+      "sql_upsert": 11,
+      "context_search": 1,
+      "memory_search": 1,
+      "knowledgebase_search": 6,
+      "memory_promote": 5,
+      "artifact_put": 2,
+      "artifact_get": 1
+    }
+  },
+  "decision_traces": [
+    {
+      "id": "trace-0003",
+      "agent": "system",
+      "action": "seed_knowledge",
+      "detail": "Knowledge seed: [{'title': 'Pewarisan sifat: dominansi dan persilangan monohibrid', 'status': 'ok', 'id': 'kb-0001'}, {'title': 'Evolusi: variasi, mutasi, dan seleksi alam', 'status': 'ok', 'id': 'kb-0002'}]",
+      "refs": []
+    },
+    {
+      "id": "trace-0007",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-01: M01 Alel dominan = alel yang lebih umum/banyak di populasi",
+      "refs": [
+        "msg-0005",
+        "mem-0006"
+      ]
+    },
+    {
+      "id": "trace-0010",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-02: M02 Persilangan Aa x Aa menghasilkan semua keturunan dominan",
+      "refs": [
+        "msg-0008",
+        "mem-0009"
+      ]
+    },
+    {
+      "id": "trace-0013",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-03: M03 Evolusi bertujuan / mutasi muncul karena dibutuhkan",
+      "refs": [
+        "msg-0011",
+        "mem-0012"
+      ]
+    },
+    {
+      "id": "trace-0016",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-04: M04 Sifat yang diperoleh selama hidup diwariskan (Lamarckian)",
+      "refs": [
+        "msg-0014",
+        "mem-0015"
+      ]
+    },
+    {
+      "id": "trace-0019",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-05: M05 Individu berevolusi selama hidupnya / yang terkuat yang selamat",
+      "refs": [
+        "msg-0017",
+        "mem-0018"
+      ]
+    },
+    {
+      "id": "trace-0022",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-06: M06 Mutasi selalu merugikan",
+      "refs": [
+        "msg-0020",
+        "mem-0021"
+      ]
+    },
+    {
+      "id": "trace-0025",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-07: M01 Alel dominan = alel yang lebih umum/banyak di populasi",
+      "refs": [
+        "msg-0023",
+        "mem-0024"
+      ]
+    },
+    {
+      "id": "trace-0027",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-07: M02 Persilangan Aa x Aa menghasilkan semua keturunan dominan",
+      "refs": [
+        "msg-0023",
+        "mem-0026"
+      ]
+    },
+    {
+      "id": "trace-0031",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-09: M05 Individu berevolusi selama hidupnya / yang terkuat yang selamat",
+      "refs": [
+        "msg-0029",
+        "mem-0030"
+      ]
+    },
+    {
+      "id": "trace-0035",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-11: M04 Sifat yang diperoleh selama hidup diwariskan (Lamarckian)",
+      "refs": [
+        "msg-0033",
+        "mem-0034"
+      ]
+    },
+    {
+      "id": "trace-0038",
+      "agent": "diagnosis",
+      "action": "diagnose",
+      "detail": "S-12: M03 Evolusi bertujuan / mutasi muncul karena dibutuhkan",
+      "refs": [
+        "msg-0036",
+        "mem-0037"
+      ]
+    },
+    {
+      "id": "trace-0041",
+      "agent": "tutor_socratic",
+      "action": "open_session_from_shared_memory",
+      "detail": "Retrieved mem-0024 (score 0.6667) for S-07; no re-diagnosis performed.",
+      "refs": [
+        "mem-0024",
+        "msg-0040"
+      ]
+    },
+    {
+      "id": "trace-0043",
+      "agent": "question_maker",
+      "action": "promote_to_collective",
+      "detail": "M01 promoted from 2 private memories / 2 students (anonymised).",
+      "refs": [
+        "mem-0042",
+        "mem-0006",
+        "mem-0024"
+      ]
+    },
+    {
+      "id": "trace-0045",
+      "agent": "question_maker",
+      "action": "promote_to_collective",
+      "detail": "M02 promoted from 2 private memories / 2 students (anonymised).",
+      "refs": [
+        "mem-0044",
+        "mem-0009",
+        "mem-0026"
+      ]
+    },
+    {
+      "id": "trace-0047",
+      "agent": "question_maker",
+      "action": "promote_to_collective",
+      "detail": "M03 promoted from 2 private memories / 2 students (anonymised).",
+      "refs": [
+        "mem-0046",
+        "mem-0012",
+        "mem-0037"
+      ]
+    },
+    {
+      "id": "trace-0049",
+      "agent": "question_maker",
+      "action": "promote_to_collective",
+      "detail": "M04 promoted from 2 private memories / 2 students (anonymised).",
+      "refs": [
+        "mem-0048",
+        "mem-0015",
+        "mem-0034"
+      ]
+    },
+    {
+      "id": "trace-0051",
+      "agent": "question_maker",
+      "action": "promote_to_collective",
+      "detail": "M05 promoted from 2 private memories / 2 students (anonymised).",
+      "refs": [
+        "mem-0050",
+        "mem-0018",
+        "mem-0030"
+      ]
+    },
+    {
+      "id": "trace-0052",
+      "agent": "question_maker",
+      "action": "artifact_v1",
+      "detail": "Remedial set v1: 5 questions from collective patterns.",
+      "refs": [
+        "mem-0042",
+        "mem-0044",
+        "mem-0046",
+        "mem-0048",
+        "mem-0050"
+      ]
+    },
+    {
+      "id": "trace-0053",
+      "agent": "question_maker",
+      "action": "artifact_v2",
+      "detail": "Remedial set v2 adds difficulty tier + teacher note.",
+      "refs": []
+    },
+    {
+      "id": "trace-0054",
+      "agent": "auditor",
+      "action": "audit_explanation",
+      "detail": "Explained remedial for S-07: 2 chain(s), complete=True.",
+      "refs": [
+        "mem-0024",
+        "mem-0026"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Secrets: the real .env (API key) must never be committed.
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
